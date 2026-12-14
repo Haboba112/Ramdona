@@ -1,150 +1,291 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>هدية خاصة ليك 🎁</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;padding:24px 14px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#861b2b,#3a040a 75%);color:#fff;font-family:Cairo,sans-serif;overflow-x:hidden}
-    .snow{position:fixed;top:-20px;color:#ffe9c7;pointer-events:none;animation:fall linear infinite;z-index:0}
-    @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-    main{position:relative;z-index:2;width:min(100%,440px);text-align:center}
-    h2{font-family:"Playfair Display",serif;font-style:italic;font-size:1.45rem;color:#fff0d4;margin:0 0 24px;direction:ltr}
-    .gift{height:220px;width:240px;margin:0 auto 12px;position:relative;display:flex;align-items:center;justify-content:center;animation:float 2.4s ease-in-out infinite}
-    @keyframes float{50%{transform:translateY(-9px)}}
-    .box{position:relative;width:210px;height:150px;margin-top:35px;border-radius:12px;background:linear-gradient(135deg,#fff0d8,#d9bd91);box-shadow:0 18px 35px #17010699}
-    .box:before{content:"";position:absolute;left:calc(50% - 17px);top:0;width:34px;height:100%;background:linear-gradient(90deg,#760817,#c51c32,#760817)}
-    .lid{position:absolute;z-index:2;top:27px;width:230px;height:38px;border-radius:8px;background:linear-gradient(135deg,#fff2dd,#dfc49a);box-shadow:0 6px 12px #17010688}
-    .lid:before{content:"";position:absolute;left:calc(50% - 18px);width:36px;height:100%;background:#a81025}
-    .bow{position:absolute;z-index:3;top:-10px;font-size:48px;filter:drop-shadow(0 3px 4px #300)}
-    .panel{margin:12px auto 0;padding:22px 18px;border:2px solid #d9b75c;border-radius:20px;background:#fffaf0;color:#5c0a14;box-shadow:0 15px 35px #17010688}
-    .panel p{margin:0 0 14px}
-    input[type="password"]{width:min(100%,250px);padding:12px;border:2px solid #d4af37;border-radius:24px;text-align:center;font:700 16px Cairo;background:white;color:#4a2630}
-    button{display:block;width:min(100%,230px);margin:12px auto 0;padding:11px;border:1px solid #fff0bd;border-radius:25px;background:linear-gradient(#f5df9d,#c59b43);color:#351b0b;font:800 16px Cairo;cursor:pointer}
-    #error{min-height:24px;color:#a81025;font-size:14px;margin-top:8px}
-    #memory{display:none}
-    .photos{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px 0}
-    .photos figure{margin:0;width:46%;min-width:120px}
-    .photos img{display:none;width:100%;height:170px;object-fit:cover;border-radius:14px;border:3px solid #d4af37;background:#f2e6d4}
-    figcaption{font-size:13px;margin-top:5px}
-    .message{line-height:1.9;white-space:pre-wrap}
-    .hint{font-size:12px;color:#f8dfbd;margin-top:18px}
-    .photo-status{font-size:13px;margin:8px 0;color:#5c0a14}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هدية خاصة ليك 🎁</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;min-height:100vh;padding:24px 14px;
+display:flex;align-items:center;justify-content:center;
+background:radial-gradient(circle at 50% 35%,#861b2b,#3a040a 75%);
+color:#fff;font-family:Cairo,sans-serif;overflow-x:hidden
+}
+
+.snow{
+position:fixed;top:-20px;color:#ffe9c7;
+pointer-events:none;animation:fall linear infinite;z-index:0
+}
+
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg)}
+}
+
+main{
+position:relative;z-index:2;width:min(100%,440px);
+text-align:center
+}
+
+h2{
+font-family:"Playfair Display",serif;font-style:italic;
+font-size:1.45rem;color:#fff0d4;margin:0 0 24px;
+direction:ltr
+}
+
+.gift{
+height:220px;width:240px;margin:0 auto 12px;
+position:relative;display:flex;align-items:center;
+justify-content:center;animation:float 2.4s ease-in-out infinite
+}
+
+@keyframes float{
+50%{transform:translateY(-9px)}
+}
+
+.box{
+position:relative;width:210px;height:150px;margin-top:35px;
+border-radius:12px;
+background:linear-gradient(135deg,#fff0d8,#d9bd91);
+box-shadow:0 18px 35px #17010699
+}
+
+.box:before{
+content:"";position:absolute;left:calc(50% - 17px);
+top:0;width:34px;height:100%;
+background:linear-gradient(90deg,#760817,#c51c32,#760817)
+}
+
+.lid{
+position:absolute;z-index:2;top:27px;width:230px;height:38px;
+border-radius:8px;
+background:linear-gradient(135deg,#fff2dd,#dfc49a);
+box-shadow:0 6px 12px #17010688
+}
+
+.lid:before{
+content:"";position:absolute;left:calc(50% - 18px);
+width:36px;height:100%;background:#a81025
+}
+
+.bow{
+position:absolute;z-index:3;top:-10px;font-size:48px;
+filter:drop-shadow(0 3px 4px #300)
+}
+
+.panel{
+margin:12px auto 0;padding:22px 18px;
+border:2px solid #d9b75c;border-radius:20px;
+background:#fffaf0;color:#5c0a14;
+box-shadow:0 15px 35px #17010688
+}
+
+.panel p{margin:0 0 14px}
+
+input[type="password"]{
+width:min(100%,250px);padding:12px;
+border:2px solid #d4af37;border-radius:24px;
+text-align:center;font:700 16px Cairo;
+background:white;color:#4a2630
+}
+
+button{
+display:block;width:min(100%,230px);margin:12px auto 0;
+padding:11px;border:1px solid #fff0bd;border-radius:25px;
+background:linear-gradient(#f5df9d,#c59b43);
+color:#351b0b;font:800 16px Cairo;cursor:pointer
+}
+
+#error{
+min-height:24px;color:#a81025;font-size:14px;margin-top:8px
+}
+
+#memory{display:none}
+
+.photos{
+display:flex;gap:12px;justify-content:center;
+flex-wrap:wrap;margin:16px 0
+}
+
+.photos figure{margin:0;width:46%;min-width:120px}
+
+.photos img{
+display:none;width:100%;height:170px;object-fit:cover;
+border-radius:14px;border:3px solid #d4af37;
+background:#f2e6d4
+}
+
+figcaption{font-size:13px;margin-top:5px}
+
+.message{line-height:1.9;white-space:pre-wrap}
+
+.hint{font-size:12px;color:#f8dfbd;margin-top:18px}
+
+.photo-status{font-size:13px;margin:8px 0;color:#5c0a14}
+
+#enterGiftBtn,#giftMessage{display:none}
+</style>
 </head>
+
 <body>
 <main>
-  <section id="gate">
-    <h2>Type the password to open your gift</h2>
-    <div class="gift" aria-hidden="true">
-      <div class="box"></div><div class="lid"></div><div class="bow">🎀</div>
-    </div>
-    <div class="panel">
-      <p>🎁 هديتك مستنياك</p>
-      <input id="password" type="password" placeholder="اكتبي كلمة السر" autocomplete="off">
-      <button id="openBtn" type="button">Open 💗</button>
-      <div id="error" role="status"></div>
-    </div>
-  </section>
 
-  <section id="memory" class="panel">
-    <h1>إلى أغلى الناس ❤️</h1>
+<section id="gate">
+<h2>Type the password to open your gift</h2>
 
-    <div class="photos">
-      <figure>
-        <img id="myPreview" alt="صورتك">
-        <figcaption>أنا 💗</figcaption>
-        <button type="button" id="myPhotoBtn">اختاري صورتي 📸</button>
-        <input id="myPhoto" type="file" accept="image/*" hidden>
-      </figure>
+<div class="gift" aria-hidden="true">
+<div class="box"></div>
+<div class="lid"></div>
+<div class="bow">🎀</div>
+</div>
 
-      <figure>
-        <img id="partnerPreview" alt="الصورة الثانية">
-        <figcaption>إنت 💗</figcaption>
-        <button type="button" id="partnerPhotoBtn">اختاري الصورة الثانية 📸</button>
-        <input id="partnerPhoto" type="file" accept="image/*" hidden>
-      </figure>
-    </div>
+<div class="panel">
+<p>🎁 هديتك مستنياك</p>
+<input id="password" type="password" placeholder="اكتبي كلمة السر" autocomplete="off">
+<button id="openBtn" type="button">Open 💗</button>
+<div id="error" role="status"></div>
+</div>
+</section>
 
-    <p id="photoStatus" class="photo-status">اختاري الصورتين من معرض الصور ❤️</p>
+<section id="memory" class="panel">
 
-    <p class="message">كل ذكرى حلوة بتبدأ بتفصيلة صغيرة، ووجودك بيخلّي الأيام ألطف. ❤️</p>
-  </section>
+<h1>إلى أغلى الناس ❤️</h1>
 
-  <p class="hint">افتحي الهدية واختاري الصور من المعرض 🎁</p>
+<div class="photos">
+
+<figure>
+<img id="myPreview" alt="صورتك">
+<figcaption>أنا 💗</figcaption>
+<button type="button" id="myPhotoBtn">اختاري صورتي 📸</button>
+<input id="myPhoto" type="file" accept="image/*" hidden>
+</figure>
+
+<figure>
+<img id="partnerPreview" alt="الصورة الثانية">
+<figcaption>إنت 💗</figcaption>
+<button type="button" id="partnerPhotoBtn">اختاري الصورة الثانية 📸</button>
+<input id="partnerPhoto" type="file" accept="image/*" hidden>
+</figure>
+
+</div>
+
+<p id="photoStatus" class="photo-status">
+اختاري الصورتين من معرض الصور ❤️
+</p>
+
+<button type="button" id="enterGiftBtn">
+ادخل الهدية 💗
+</button>
+
+<div id="giftMessage">
+<h2>مفاجأتك وصلت ❤️</h2>
+<p class="message">
+كل ذكرى حلوة بتبدأ بتفصيلة صغيرة، ووجودك بيخلّي الأيام ألطف. ❤️
+</p>
+</div>
+
+</section>
+
+<p class="hint">افتحي الهدية واختاري الصور من المعرض 🎁</p>
+
 </main>
 
 <script>
-  const correctPassword = "1234";
-  const passwordInput = document.getElementById("password");
-  const error = document.getElementById("error");
+const correctPassword = "1234";
+const passwordInput = document.getElementById("password");
+const error = document.getElementById("error");
 
-  function openGift(){
-    if(passwordInput.value === correctPassword){
-      document.getElementById("gate").style.display = "none";
-      document.getElementById("memory").style.display = "block";
-      document.querySelector(".hint").style.display = "none";
-    } else {
-      error.textContent = "كلمة السر مش صحيحة، حاولي تاني ❤️";
-      passwordInput.focus();
-    }
-  }
+function openGift(){
+if(passwordInput.value === correctPassword){
+document.getElementById("gate").style.display = "none";
+document.getElementById("memory").style.display = "block";
+document.querySelector(".hint").style.display = "none";
+}else{
+error.textContent = "كلمة السر مش صحيحة، حاولي تاني ❤️";
+passwordInput.focus();
+}
+}
 
-  document.getElementById("openBtn").addEventListener("click", openGift);
+document.getElementById("openBtn").addEventListener("click",openGift);
 
-  passwordInput.addEventListener("keydown", function(e){
-    if(e.key === "Enter") openGift();
-  });
+passwordInput.addEventListener("keydown",function(e){
+if(e.key === "Enter") openGift();
+});
 
-  // فتح معرض الصور
-  const myPhoto = document.getElementById("myPhoto");
-  const partnerPhoto = document.getElementById("partnerPhoto");
+const myPhoto = document.getElementById("myPhoto");
+const partnerPhoto = document.getElementById("partnerPhoto");
 
-  document.getElementById("myPhotoBtn").addEventListener("click", function(){
-    myPhoto.click();
-  });
+document.getElementById("myPhotoBtn").addEventListener("click",function(){
+myPhoto.click();
+});
 
-  document.getElementById("partnerPhotoBtn").addEventListener("click", function(){
-    partnerPhoto.click();
-  });
+document.getElementById("partnerPhotoBtn").addEventListener("click",function(){
+partnerPhoto.click();
+});
 
-  // عرض الصورة المختارة
-  function showPhoto(input, preview){
-    input.addEventListener("change", function(){
-      const file = input.files && input.files[0];
+function showPhoto(input,preview){
+input.addEventListener("change",function(){
+const file = input.files && input.files[0];
+if(!file)return;
 
-      if(!file) return;
+if(!file.type.startsWith("image/")){
+alert("من فضلك اختاري صورة.");
+return;
+}
 
-      if(!file.type.startsWith("image/")){
-        alert("من فضلك اختاري صورة.");
-        return;
-      }
+preview.src = URL.createObjectURL(file);
+preview.style.display = "block";
+});
+}
 
-      const imageURL = URL.createObjectURL(file);
-      preview.src = imageURL;
-      preview.style.display = "block";
+showPhoto(myPhoto,document.getElementById("myPreview"));
+showPhoto(partnerPhoto,document.getElementById("partnerPreview"));
 
-      document.getElementById("photoStatus").textContent =
-        "تم اختيار الصورة بنجاح ❤️";
-    });
-  }
+let firstPhotoSelected = false;
+let secondPhotoSelected = false;
 
-  showPhoto(myPhoto, document.getElementById("myPreview"));
-  showPhoto(partnerPhoto, document.getElementById("partnerPreview"));
+function checkPhotos(){
+if(firstPhotoSelected && secondPhotoSelected){
+document.getElementById("photoStatus").textContent =
+"الصورتين جاهزين! اضغطي لدخول الهدية ❤️";
+document.getElementById("enterGiftBtn").style.display = "block";
+}
+}
 
-  // تأثير الثلج
-  for(let i=0;i<22;i++){
-    const s=document.createElement("span");
-    s.className="snow";
-    s.textContent=Math.random()>.5?"✦":"❄";
-    s.style.left=Math.random()*100+"vw";
-    s.style.animationDuration=(5+Math.random()*8)+"s";
-    s.style.animationDelay=(-Math.random()*10)+"s";
-    s.style.fontSize=(9+Math.random()*13)+"px";
-    document.body.appendChild(s);
-  }
+myPhoto.addEventListener("change",function(){
+if(myPhoto.files && myPhoto.files.length){
+firstPhotoSelected = true;
+checkPhotos();
+}
+});
+
+partnerPhoto.addEventListener("change",function(){
+if(partnerPhoto.files && partnerPhoto.files.length){
+secondPhotoSelected = true;
+checkPhotos();
+}
+});
+
+document.getElementById("enterGiftBtn").addEventListener("click",function(){
+document.getElementById("giftMessage").style.display = "block";
+this.style.display = "none";
+});
+
+for(let i=0;i<22;i++){
+const s=document.createElement("span");
+s.className="snow";
+s.textContent=Math.random()>.5?"✦":"❄";
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(5+Math.random()*8)+"s";
+s.style.animationDelay=(-Math.random()*10)+"s";
+s.style.fontSize=(9+Math.random()*13)+"px";
+document.body.appendChild(s);
+}
 </script>
+
 </body>
 </html>
