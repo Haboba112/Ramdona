@@ -1,274 +1,89 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>هدية خاصة ليك 🎁</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>هدية خاصة ليك 🎁</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;padding:24px 14px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#861b2b,#3a040a 75%);color:#fff;font-family:Cairo,sans-serif;overflow-x:hidden}
+    .snow{position:fixed;top:-20px;color:#ffe9c7;pointer-events:none;animation:fall linear infinite;z-index:0}
+    @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+    main{position:relative;z-index:2;width:min(100%,440px);text-align:center}
+    h2{font-family:"Playfair Display",serif;font-style:italic;font-size:1.45rem;color:#fff0d4;margin:0 0 24px;direction:ltr}
+    .gift{height:220px;width:240px;margin:0 auto 12px;position:relative;display:flex;align-items:center;justify-content:center;animation:float 2.4s ease-in-out infinite}
+    @keyframes float{50%{transform:translateY(-9px)}}
+    .box{position:relative;width:210px;height:150px;margin-top:35px;border-radius:12px;background:linear-gradient(135deg,#fff0d8,#d9bd91);box-shadow:0 18px 35px #17010699}
+    .box:before{content:"";position:absolute;left:calc(50% - 17px);top:0;width:34px;height:100%;background:linear-gradient(90deg,#760817,#c51c32,#760817)}
+    .lid{position:absolute;z-index:2;top:27px;width:230px;height:38px;border-radius:8px;background:linear-gradient(135deg,#fff2dd,#dfc49a);box-shadow:0 6px 12px #17010688}
+    .lid:before{content:"";position:absolute;left:calc(50% - 18px);width:36px;height:100%;background:#a81025}
+    .bow{position:absolute;z-index:3;top:-10px;font-size:48px;filter:drop-shadow(0 3px 4px #300)}
+    .panel{margin:12px auto 0;padding:22px 18px;border:2px solid #d9b75c;border-radius:20px;background:#fffaf0;color:#5c0a14;box-shadow:0 15px 35px #17010688}
+    .panel p{margin:0 0 14px}
+    input{width:min(100%,250px);padding:12px;border:2px solid #d4af37;border-radius:24px;text-align:center;font:700 16px Cairo;background:white;color:#4a2630}
+    button{display:block;width:min(100%,210px);margin:12px auto 0;padding:11px;border:1px solid #fff0bd;border-radius:25px;background:linear-gradient(#f5df9d,#c59b43);color:#351b0b;font:800 17px Cairo;cursor:pointer}
+    #error{min-height:24px;color:#a81025;font-size:14px;margin-top:8px}
+    #memory{display:none}
+    .photos{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+    .photos figure{margin:0;width:46%;min-width:120px}
+    .photos img{width:100%;height:170px;object-fit:cover;border-radius:14px;border:3px solid #d4af37;background:#f2e6d4}
+    figcaption{font-size:13px;margin-top:5px}
+    .message{line-height:1.9;white-space:pre-wrap}
+    .hint{font-size:12px;color:#f8dfbd;margin-top:18px}
+  </style>
+</head>
+<body>
+<main>
+  <section id="gate">
+    <h2>Type the password to open your gift</h2>
+    <div class="gift" aria-hidden="true">
+      <div class="box"></div><div class="lid"></div><div class="bow">🎀</div>
+    </div>
+    <div class="panel">
+      <p>🎁 هديتك مستنياك</p>
+      <input id="password" type="password" placeholder="اكتبي كلمة السر" autocomplete="off">
+      <button id="openBtn" type="button">Open 💗</button>
+      <div id="error" role="status"></div>
+    </div>
+  </section>
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: radial-gradient(circle at center, #6b0f1a 0%, #3a040a 100%);
-            background-image: 
-                radial-gradient(circle at 50% 40%, rgba(150, 20, 35, 0.6), rgba(45, 3, 8, 0.95)),
-                repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 8px);
-            font-family: 'Cairo', sans-serif;
-            overflow-x: hidden;
-            color: #fff;
-            position: relative;
-            padding: 20px 0;
-        }
-
-        /* تأثير النجوم والثلج في الخلفية */
-        .snow {
-            position: fixed;
-            top: -10px;
-            color: rgba(255, 235, 190, 0.7);
-            user-select: none;
-            pointer-events: none;
-            animation: fall linear infinite;
-            z-index: 1;
-        }
-
-        @keyframes fall {
-            to { transform: translateY(105vh) rotate(360deg); }
-        }
-
-        .container {
-            text-align: center;
-            z-index: 10;
-            padding: 20px;
-            width: 100%;
-            max-width: 420px;
-        }
-
-        .title {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: 1.5rem;
-            color: #fdf2d9;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
-            margin-bottom: 30px;
-            direction: ltr;
-        }
-
-        /* تصميم صندوق الهدية */
-        .gift-wrapper {
-            position: relative;
-            width: 240px;
-            height: 240px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .gift-box {
-            width: 220px;
-            height: 190px;
-            background: linear-gradient(135deg, #f5e6cc 0%, #e6cfa8 100%);
-            border-radius: 12px;
-            position: relative;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6), inset 0 0 15px rgba(139, 90, 43, 0.2);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
-
-        /* شريط الهدية الأحمر */
-        .gift-box::before {
-            content: '';
-            position: absolute;
-            width: 36px;
-            height: 100%;
-            background: linear-gradient(90deg, #7a0915, #a81020, #7a0915);
-            left: 50%;
-            transform: translateX(-50%);
-            box-shadow: 0 0 8px rgba(0,0,0,0.3);
-        }
-
-        /* غطاء الصندوق والفيونكة */
-        .gift-lid {
-            position: absolute;
-            top: -22px;
-            width: 236px;
-            height: 42px;
-            background: linear-gradient(135deg, #faeed7 0%, #ebd5b0 100%);
-            border-radius: 8px;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
-            z-index: 2;
-            transition: all 0.8s ease;
-        }
-
-        .gift-lid::before {
-            content: '';
-            position: absolute;
-            width: 38px;
-            height: 100%;
-            background: linear-gradient(90deg, #7a0915, #a81020, #7a0915);
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .bow {
-            position: absolute;
-            top: -32px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 3.2rem;
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
-            z-index: 3;
-        }
-
-        /* خانة الباسورد والزرار */
-        .controls {
-            position: relative;
-            z-index: 5;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-        #passInput {
-            width: 170px;
-            padding: 10px 15px;
-            border-radius: 25px;
-            border: 2px solid #d4af37;
-            background: #fffdf9;
-            color: #4a3b2c;
-            font-size: 1.1rem;
-            font-weight: bold;
-            text-align: center;
-            outline: none;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-            letter-spacing: 2px;
-        }
-
-        #passInput::placeholder {
-            color: #a89882;
-            letter-spacing: 1px;
-            font-size: 0.95rem;
-        }
-
-        .open-btn {
-            width: 140px;
-            padding: 10px 20px;
-            border-radius: 25px;
-            border: 1px solid #f7e4a1;
-            background: linear-gradient(180deg, #eed288 0%, #c9a24b 100%);
-            color: #2c1608;
-            font-family: 'Playfair Display', serif;
-            font-size: 1.15rem;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.35);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .open-btn:active {
-            transform: scale(0.95);
-        }
-
-        .error-msg {
-            color: #ffcccc;
-            font-size: 0.9rem;
-            margin-top: 12px;
-            min-height: 22px;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
-        }
-
-        /* رسالة المفاجأة ودفتر الذكريات بعد الفتح */
-        .surprise-card {
-            display: none;
-            background: rgba(255, 250, 240, 0.96);
-            color: #5c0a14;
-            padding: 28px 20px;
-            border-radius: 22px;
-            border: 3px solid #d4af37;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
-            animation: popIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-            text-align: right;
-        }
-
-        .surprise-card h1 {
-            font-size: 2.1rem;
-            font-weight: 800;
-            line-height: 1.5;
-            text-align: center;
-            margin-bottom: 18px;
-        }
-
-        .mood-box {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
-        }
-
-        .mood-btn {
-            border: 1px solid #d4af37;
-            background: #fff;
-            color: #5c0a14;
-            padding: 6px 12px;
-            border-radius: 18px;
-            font-family: 'Cairo', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .mood-btn.active {
-            background: #7a0915;
-            color: #fffdf9;
-            border-color: #7a0915;
-        }
-
-        .note-input {
-            width: 100%;
-            min-height: 85px;
-            padding: 12px;
-            border-radius: 14px;
-            border: 1.5px solid #d4af37;
-            background: #fff;
-            color: #2c1608;
-            font-family: 'Cairo', sans-serif;
-            font-size: 0.95rem;
-            resize: vertical;
-            outline: none;
-            margin-bottom: 10px;
-        }
-
-        .save-btn {
-            width: 100%;
-            padding: 10px;
-            border-radius: 14px;
-            border: none;
-            background: linear-gradient(180deg, #a81020 0%, #6b0f1a 100%);
-            color: #fff;
-            font-family: 'Cairo', sans-serif;
-            font-size: 1rem;
-            font-weight: 800;
-            cursor: pointer;
-            margin-bottom: 18px;
-        }
-
-        .notes-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-height: 300px;
+  <section id="memory" class="panel">
+    <h1>إلى أغلى الناس ❤️</h1>
+    <div class="photos">
+      <figure><img src="your-photo.jpg" alt="صورتك"><figcaption>أنا 💗</figcaption></figure>
+      <figure><img src="partner-photo.jpg" alt="صورة شريكك"><figcaption>إنت 💗</figcaption></figure>
+    </div>
+    <p class="message">كل ذكرى حلوة بتبدأ بتفصيلة صغيرة، ووجودك بيخلّي الأيام ألطف. ❤️</p>
+  </section>
+  <p class="hint">بدّلي الصور بملفين اسمهما your-photo.jpg و partner-photo.jpg داخل نفس مجلد الموقع.</p>
+</main>
+<script>
+  // غيّري كلمة السر هنا قبل النشر.
+  const correctPassword = "1234";
+  const input = document.getElementById("password");
+  const error = document.getElementById("error");
+  function openGift(){
+    if(input.value === correctPassword){
+      document.getElementById("gate").style.display = "none";
+      document.getElementById("memory").style.display = "block";
+      document.querySelector(".hint").style.display = "none";
+    } else {
+      error.textContent = "كلمة السر مش صحيحة، حاولي تاني ❤️";
+      input.focus();
+    }
+  }
+  document.getElementById("openBtn").addEventListener("click", openGift);
+  input.addEventListener("keydown", e => { if(e.key === "Enter") openGift(); });
+  for(let i=0;i<22;i++){
+    const s=document.createElement("span");
+    s.className="snow";s.textContent=Math.random()>.5?"✦":"❄";
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=(5+Math.random()*8)+"s";
+    s.style.animationDelay=(-Math.random()*10)+"s";
+    s.style.fontSize=(9+Math.random()*13)+"px";
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
